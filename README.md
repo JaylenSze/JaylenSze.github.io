@@ -24,6 +24,7 @@ npm run build    # production build into dist/
 - Project detail pages (`/projects/`): Markdown files in `src/content/projects/`
 - Blog posts (`/blog/`, `/rss.xml`): Markdown files in `src/content/blog/`. Posts with `draft: true` only show in `npm run dev`
 - Static files (resume, contest result PDFs, favicons): `public/`
+- Resume: each deploy replaces `public/files/resume.pdf` with the latest CV from my private resume repo. Deploys run on every push, once a day, and on demand (Actions → Deploy to GitHub Pages → Run workflow). The copy in this repo is only used for local previews
 
 ## Contact
 

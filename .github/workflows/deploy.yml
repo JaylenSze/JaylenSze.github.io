@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild to pick up CV changes from the resume repo.
+  schedule:
+    - cron: '17 9 * * *'
 
 permissions:
   contents: read
@@ -19,6 +22,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      # The CV lives in a private repo. RESUME_REPO_KEY is a read-only deploy key for it.
+      - name: Fetch latest CV
+        uses: actions/checkout@v7
+        with:
+          repository: JaylenSze/Resume-and-Cover-Letter
+          ssh-key: ${{ secrets.RESUME_REPO_KEY }}
+          path: .resume-repo
+          sparse-checkout: cv/JaylenSzeCV.pdf
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Use it as the site's resume
+        run: |
+          head -c 5 .resume-repo/cv/JaylenSzeCV.pdf | grep -q '%PDF-'
+          cp .resume-repo/cv/JaylenSzeCV.pdf public/files/resume.pdf
+          rm -rf .resume-repo
+
       - uses: withastro/action@v6
 
   deploy:
