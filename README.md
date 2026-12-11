@@ -8,7 +8,7 @@ Live at [jaylensze.github.io](https://jaylensze.github.io)
 - Light and dark theme toggle (light theme by default, saved in `localStorage`)
 - Interactive timeline of current work (clubs, research, and active projects with GitHub links) plus collapsible University and High School entries, including past projects (Wikipedia Racing, Mic Drop Madness, FacePalm)
 - Awards list (Innis Later Life Scholarship, Dean's List, Putnam, Governor General's Academic Medal, Euclid, CCC Senior Division Honour Roll, Cayley) with links to official contest results
-- Top nav with links to Timeline, Awards, Resume, GitHub, and the theme toggle; footer with email, GitHub, and LinkedIn
+- Top nav with links to Timeline, Awards, CV, GitHub, and the theme toggle; footer with email, GitHub, and LinkedIn
 
 ## Working on the site
 
